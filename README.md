@@ -8,6 +8,7 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 
 ## Contents
 
+- [What is new in 1.3.2](#what-is-new-in-132)
 - [What is new in 1.3.1](#what-is-new-in-131)
 - [What is new in 1.3.0](#what-is-new-in-130)
 - [What it does](#what-it-does)
@@ -21,6 +22,10 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 - [Update and uninstall](#update-and-uninstall)
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
+
+## What is new in 1.3.2
+
+The Models tab is reordered: the chat model search now sits directly under your chat models, the image model search under your image models, and downloads show near the top.
 
 ## What is new in 1.3.1
 
@@ -65,18 +70,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.3.1.pkg](https://github.com/c31labs/c31localai/releases/download/v1.3.1/C31.localai-1.3.1.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.3.2.pkg](https://github.com/c31labs/c31localai/releases/download/v1.3.2/C31.localai-1.3.2.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.3.1.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.3.2.pkg
 ```
 
 ```
-be93515a49ca733aee8331dfc7a1dd32fb294e976f5e351dfa4986c733e9ecb1
+765f78df7dbf96c300467e1be223fec457ed40fa20d29d0ecfbd04ea609563e4
 ```
 
 ## First launch and setup
@@ -106,7 +111,7 @@ If the checklist says Homebrew is missing, install it from [brew.sh](https://bre
 2. Under **Find more chat models**, type a model name and press **Search**. Results come from Hugging Face, most downloaded first.
 3. Press **Show files**. Each file is the same model at a different size. Larger files answer better and need more memory.
 4. Pick the largest file rated **Runs well** for your Mac and press **Download**.
-5. When it finishes, the model appears under **Installed models**. Press **Use this model**.
+5. When it finishes, the model appears under **Chat models**. Press **Use this model**.
 
 As a starting point: with 8 GB of memory look for models of 3B to 4B parameters, with 16 GB look at 8B to 14B, and with 24 GB or more look at 14B to 27B. The rating in the app is an estimate, not a measurement.
 
