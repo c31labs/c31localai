@@ -1,0 +1,200 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="C31.localai icon"></p>
+
+# C31.localai
+
+Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31](https://c31.ai) that gives you a chat window, file uploads, answers from your own documents, web search, and the tools to tune and test each model. Your chats and files stay on your Mac.
+
+![The chat screen](docs/chat.jpg)
+
+## Contents
+
+- [What it does](#what-it-does)
+- [What you need](#what-you-need)
+- [Install](#install)
+- [First launch and setup](#first-launch-and-setup)
+- [Using the app](#using-the-app)
+- [Where your files live](#where-your-files-live)
+- [Privacy](#privacy)
+- [Troubleshooting](#troubleshooting)
+- [Update and uninstall](#update-and-uninstall)
+- [Third-party software](#third-party-software)
+- [Licence](#licence)
+
+## What it does
+
+| Feature | What you get |
+|---|---|
+| Chat | A conversation with a model running on your Mac, with an optional "thinking" mode for harder questions. |
+| File uploads | Attach, drag or paste text, PDF, Word and Excel files, and images if the model can read them. |
+| Your documents | Put files in a folder, index them, and the model answers from them and lists the passages it used. |
+| Web search | A private search engine (SearXNG) that runs on your Mac, with no account and no subscription. |
+| Several models | Install as many models as you like and switch between them. Each keeps its own settings. |
+| Can it run? | Every model shows a rating for your Mac: runs well, memory tight, runs slowly, or will not run. |
+| Model downloads | Search Hugging Face from inside the app and download with a progress bar. |
+| Tuning | Context size, temperature, top P, top K, repeat penalty, answer length, system prompt and memory settings, with plain explanations. |
+| Tests | Three built-in test suites to check a model still behaves after you change it. |
+
+## What you need
+
+- A Mac with Apple silicon (M1 or later). Intel Macs are not supported.
+- macOS 13 or later.
+- 16 GB of memory or more is recommended. 8 GB works with small models only.
+- Free disk space for models, usually 2 to 20 GB each.
+- [Homebrew](https://brew.sh), used to install the model engine and web search.
+- An internet connection for setup and model downloads. Chatting itself works offline.
+
+## Install
+
+1. Download **[C31.localai-1.0.0.pkg](https://github.com/c31labs/c31localai/raw/main/C31.localai-1.0.0.pkg)**.
+2. In Finder, **right-click** the file and choose **Open**. This first version is not yet signed with an Apple Developer ID, so double-clicking shows a warning instead. If macOS still refuses, open System Settings, go to Privacy & Security, and press **Open Anyway**.
+3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
+
+To check your download is intact, run this in Terminal and compare the result:
+
+```bash
+shasum -a 256 ~/Downloads/C31.localai-1.0.0.pkg
+```
+
+```
+2bb0972dde677b9b327f871c2c6fa6009f0bcdb5458ddbcfa11db2ec24afe9a7
+```
+
+## First launch and setup
+
+Open **C31.localai** from Applications or Spotlight.
+
+If your Mac has never had Apple's developer tools installed, the app first offers to install Apple's Command Line Tools (a free download from Apple of about 1 GB). Press Install, follow Apple's prompt, then open the app again.
+
+The app then opens on its **Setup** tab, a short checklist. Nothing is installed until you press its button.
+
+| Item | Needed? | What pressing the button does |
+|---|---|---|
+| Model engine | Yes | Installs llama.cpp with Homebrew. Takes a few minutes. |
+| A chat model | Yes | Takes you to the Models tab to choose and download one. |
+| Document search model | Optional | Downloads a small model (0.3 GB) used to search your own files. |
+| Web search | Optional | Downloads and configures SearXNG on your Mac. Takes a few minutes. |
+
+If the checklist says Homebrew is missing, install it from [brew.sh](https://brew.sh), then press **Check again**.
+
+### Choosing your first model
+
+![The Models tab](docs/models.jpg)
+
+1. Open the **Models** tab. The top row shows your Mac's chip, memory and free disk.
+2. Under **Download a model**, type a model name and press **Search**. Results come from Hugging Face, most downloaded first.
+3. Press **Show files**. Each file is the same model at a different size. Larger files answer better and need more memory.
+4. Pick the largest file rated **Runs well** for your Mac and press **Download**.
+5. When it finishes, the model appears under **Installed models**. Press **Use this model**.
+
+As a starting point: with 8 GB of memory look for models of 3B to 4B parameters, with 16 GB look at 8B to 14B, and with 24 GB or more look at 14B to 27B. The rating in the app is an estimate, not a measurement.
+
+Some models on Hugging Face ask you to accept their terms on the model's page before downloading. The app tells you when that is the case.
+
+## Using the app
+
+### Chat
+
+- Type and press **Enter**. Use Shift+Enter for a new line.
+- **Thinking** makes the model reason before answering. It is slower and more accurate.
+- **Web search** lets the model look things up. Writing "search the web for..." switches it on by itself.
+- **My documents** makes the model answer from your indexed files.
+- The paperclip attaches files. You can also drag files onto the window or paste them.
+- **New chat** clears the conversation. The model remembers nothing between chats.
+
+### Documents
+
+1. Open the **Documents** tab and press **Open the documents folder**.
+2. Put your files there: text, Markdown, PDF, Word (.docx, .doc, .rtf, .odt) and Excel (.xlsx, .xlsm).
+3. Press **Index documents now**. Do this again whenever you add or change files.
+4. In Chat, switch on **My documents** and ask your question. The answer lists the passages it used, and says so when your files do not cover the question.
+
+### Settings
+
+![The Settings tab](docs/settings.jpg)
+
+Each model has its own settings. Changed rows are marked, and nothing applies until you save.
+
+| Setting | What it changes |
+|---|---|
+| Temperature | How varied the wording is. Lower is steadier, higher is more inventive. |
+| Top P and Top K | How wide a choice of words the model considers. |
+| Repeat penalty | Discourages repeating the same words. 1 is off. |
+| Longest answer | A cap on answer length. -1 means no cap. |
+| Thinking by default | Whether new chats start with thinking on. |
+| System prompt | Standing instructions the model reads before every chat. |
+| Context size | How much text the model can hold at once. Larger needs more memory. |
+| Flash attention, memory cache type, parallel chats | How the model is loaded. The defaults suit most Macs. |
+
+Press **Save and reload model** to apply. Reloading takes up to a minute.
+
+### Tests
+
+The **Tests** tab runs three suites against the active model: 12 basic tasks, 15 hard tasks, and 8 document search questions on built-in sample files. Run them after changing settings or switching model. Answers that a rule cannot judge are marked **Read** for you to check yourself.
+
+### Marking a model as abliterated
+
+"Abliterated" models have had their refusals removed. The Models tab lets you label any model as abliterated or standard, so you always know which kind you are talking to. Such a model will answer questions a standard model declines, including unsafe ones. You are responsible for how you use it.
+
+## Where your files live
+
+The app creates a **C31.localai** folder in your home folder.
+
+| Folder | Contents |
+|---|---|
+| `~/C31.localai/models` | Your model files (.gguf). A file you put here appears in the Models tab. |
+| `~/C31.localai/documents` | Your own files for "My documents". |
+| `~/C31.localai/data` | Settings, the document index, test results and logs. |
+| `~/C31.localai/searxng` | The web search engine, if you set it up. |
+
+To keep this folder somewhere else, quit the app, move the folder, and write its new full path into a plain text file at `~/Library/Application Support/C31.localai/home`.
+
+## Privacy
+
+Your chats, attached files, documents and settings stay on your Mac. The app has no account, no analytics and no telemetry. The model runs locally and the app's own server listens on your Mac only.
+
+The app contacts the internet only for these things, each started by you:
+
+- **Model search and downloads** go to Hugging Face.
+- **Web search**, when switched on, sends the search query (not your chat) from the SearXNG engine on your Mac to public search engines.
+- **Setup** downloads llama.cpp and Python through Homebrew, and SearXNG from GitHub.
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| macOS says the package cannot be opened | Right-click the file and choose Open, or use Open Anyway in System Settings, Privacy & Security. |
+| The app asks for Apple's developer tools | Press Install, finish Apple's prompt, then open the app again. |
+| "Homebrew is needed first" | Install Homebrew from brew.sh, then press Check again in the Setup tab. |
+| The model is slow or the Mac stutters | The model is too large for your memory. Close other apps, lower the context size in Settings, or choose a smaller file. |
+| A download stops | Start it again from the Models tab. It resumes where it stopped. |
+| "My documents" finds nothing | Press Index documents now after adding files, and check the document search model is installed in Setup. |
+| Web search returns nothing | Open the Documents tab and check the Web search panel. Public search engines sometimes limit requests; try again later. |
+| Something else | Logs are in `~/C31.localai/data/logs`. |
+
+## Update and uninstall
+
+**Update:** download the newer package and install it over the old one. Your models, documents and settings are kept.
+
+**Uninstall:** quit the app and drag C31.localai from Applications to the Trash. To remove your data too, delete the `~/C31.localai` folder and `~/Library/Application Support/C31.localai`. llama.cpp and Python, if installed through Homebrew, can be removed with `brew uninstall llama.cpp`.
+
+## Third-party software
+
+C31.localai does not include the following. It installs or downloads them at your request, and each remains under its own licence.
+
+| Software | Used for | Licence |
+|---|---|---|
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Running the models | MIT |
+| [SearXNG](https://github.com/searxng/searxng) | Web search | AGPL-3.0 |
+| [Homebrew](https://brew.sh) | Installing the above | BSD 2-Clause |
+| nomic-embed-text v1.5 | Document search | Apache-2.0 |
+| AI models from Hugging Face | Chat | Each model's own licence. Read it on the model's page. |
+
+## Licence
+
+Copyright © 2026 Company31 (C31). C31.localai is licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0). The full text is in [LICENSE](LICENSE).
+
+- You may copy and share C31.localai, unchanged, for non-commercial purposes, with credit to Company31.
+- You may not use it commercially without written permission from Company31.
+- You may not distribute modified versions.
+
+For commercial licensing, contact Company31 through [c31.ai](https://c31.ai). The software is provided as is, without warranty.
