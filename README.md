@@ -2,12 +2,13 @@
 
 # C31.localai
 
-Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31](https://c31.ai) that gives you a chat window, file uploads, answers from your own documents, web search, and the tools to tune and test each model. Your chats and files stay on your Mac.
+Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31](https://c31.ai) that gives you a chat window, image generation and editing, file uploads, answers from your own documents, web search, and the tools to tune and test each model. Your chats, pictures and files stay on your Mac.
 
 ![The chat screen](docs/chat.jpg)
 
 ## Contents
 
+- [What is new in 1.3.0](#what-is-new-in-130)
 - [What it does](#what-it-does)
 - [What you need](#what-you-need)
 - [Install](#install)
@@ -20,17 +21,31 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
 
+## What is new in 1.3.0
+
+- **Images tab.** Describe a picture and an image model draws it on your Mac. Pictures are kept in a gallery with the settings that made them.
+- **Picture editing.** Choose a picture, describe the change, and a model that can edit applies it. The original is kept.
+- **Image model search.** A separate Hugging Face search that returns image models only, shows which files the app can run on your Mac, and labels uncensored models.
+- **Explained image settings.** Steps, guidance, sampler, scheduler and low memory mode, each with a plain explanation and saved per model.
+- **Context meter.** Shows how much of the model's window your chat is using before you send.
+- **Rolling summary.** When a long chat no longer fits, the oldest turns are summarised so the conversation can continue.
+- **Large attachments.** A file too big for the window is reduced to the passages that matter for your question.
+- **Answer length.** Choose short, medium or long answers. A cut-off answer offers a Continue button.
+- **Copy buttons.** Every code block and every answer has a Copy button.
+
 ## What it does
 
 | Feature | What you get |
 |---|---|
 | Chat | A conversation with a model running on your Mac, with an optional "thinking" mode for harder questions. |
+| Images | Draw pictures from a description and edit existing ones, with image models running on your Mac. |
+| Context meter | See how full the model's window is, with automatic summaries of long chats and trimming of large files. |
 | File uploads | Attach, drag or paste text, PDF, Word and Excel files, and images if the model can read them. |
 | Your documents | Put files in a folder, index them, and the model answers from them and lists the passages it used. |
 | Web search | A private search engine (SearXNG) that runs on your Mac, with no account and no subscription. |
 | Several models | Install as many models as you like and switch between them. Each keeps its own settings. |
 | Can it run? | Every model shows a rating for your Mac: runs well, memory tight, runs slowly, or will not run. |
-| Model downloads | Search Hugging Face from inside the app and download with a progress bar. |
+| Model downloads | Search Hugging Face from inside the app, with separate searches for chat models and image models, and download with a progress bar. |
 | Tuning | Context size, temperature, top P, top K, repeat penalty, answer length, system prompt and memory settings, with plain explanations. |
 | Tests | Three built-in test suites to check a model still behaves after you change it. |
 
@@ -39,24 +54,24 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 - A Mac with Apple silicon (M1 or later). Intel Macs are not supported.
 - macOS 13 or later.
 - 16 GB of memory or more is recommended. 8 GB works with small models only.
-- Free disk space for models, usually 2 to 20 GB each.
+- Free disk space for models, usually 2 to 20 GB each. Image models need 6 to 9 GB each.
 - [Homebrew](https://brew.sh), used to install the model engine and web search.
 - An internet connection for setup and model downloads. Chatting itself works offline.
 
 ## Install
 
-1. Download **[C31.localai-1.0.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.0.0/C31.localai-1.0.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
-2. In Finder, **right-click** the file and choose **Open**. This first version is not yet signed with an Apple Developer ID, so double-clicking shows a warning instead. If macOS still refuses, open System Settings, go to Privacy & Security, and press **Open Anyway**.
+1. Download **[C31.localai-1.3.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.3.0/C31.localai-1.3.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+2. In Finder, **right-click** the file and choose **Open**. This version is not yet signed with an Apple Developer ID, so double-clicking shows a warning instead. If macOS still refuses, open System Settings, go to Privacy & Security, and press **Open Anyway**.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.0.0.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.3.0.pkg
 ```
 
 ```
-2bb0972dde677b9b327f871c2c6fa6009f0bcdb5458ddbcfa11db2ec24afe9a7
+3ae1f9f266f8a3a1e2b551ed066b5c9df3b3cceccdd9c08e92d31f2a9aaa24e7
 ```
 
 ## First launch and setup
@@ -73,6 +88,8 @@ The app then opens on its **Setup** tab, a short checklist. Nothing is installed
 | A chat model | Yes | Takes you to the Models tab to choose and download one. |
 | Document search model | Optional | Downloads a small model (0.3 GB) used to search your own files. |
 | Web search | Optional | Downloads and configures SearXNG on your Mac. Takes a few minutes. |
+| Image engine | Optional | Downloads stable-diffusion.cpp (50 MB) into the app's folder, used to draw pictures. |
+| An image model | Optional | Takes you to the Models tab to install one. |
 
 If the checklist says Homebrew is missing, install it from [brew.sh](https://brew.sh), then press **Check again**.
 
@@ -81,7 +98,7 @@ If the checklist says Homebrew is missing, install it from [brew.sh](https://bre
 ![The Models tab](docs/models.jpg)
 
 1. Open the **Models** tab. The top row shows your Mac's chip, memory and free disk.
-2. Under **Download a model**, type a model name and press **Search**. Results come from Hugging Face, most downloaded first.
+2. Under **Find more chat models**, type a model name and press **Search**. Results come from Hugging Face, most downloaded first.
 3. Press **Show files**. Each file is the same model at a different size. Larger files answer better and need more memory.
 4. Pick the largest file rated **Runs well** for your Mac and press **Download**.
 5. When it finishes, the model appears under **Installed models**. Press **Use this model**.
@@ -100,6 +117,42 @@ Some models on Hugging Face ask you to accept their terms on the model's page be
 - **My documents** makes the model answer from your indexed files.
 - The paperclip attaches files. You can also drag files onto the window or paste them.
 - **New chat** clears the conversation. The model remembers nothing between chats.
+- **Length** sets how long answers are: short, medium or long. If an answer is cut off at the limit, press **Continue**.
+- **Copy** buttons sit on every code block and under every answer.
+
+### The context meter
+
+A model can only hold a fixed amount of text at once, called its context window. The meter above the message box shows how much of it your chat, attachments and the room kept for the answer are using.
+
+- When a long chat no longer fits, the app summarises the oldest turns and keeps the recent ones in full. A line in the chat marks where the summary starts.
+- When an attached file is too large, the app keeps the passages most relevant to your question and tells you how many it used. Ask a specific question to get the right passages.
+- Each attachment shows its size in tokens, the units the model counts in.
+
+### Images
+
+![The Images tab](docs/images.jpg)
+
+1. In **Setup**, install the image engine. In **Models**, under **Image models**, press Install on a model. Z-Image Turbo is a good first choice (6.2 GB).
+2. Open the **Images** tab, describe the picture and press **Generate**. A picture takes about one to two minutes on a recent Mac.
+3. Click a picture in the gallery to see the description, model and settings that made it, reuse them, copy it, show it in Finder or delete it.
+
+The chat model is unloaded while a picture is drawn and reloads with your next chat message. The sidebar shows which image model is in use while you are on the Images tab.
+
+**Editing a picture.** Install a model marked "Edits pictures", such as FLUX.2 klein 4B (6.6 GB). Press **Edit a picture** to choose a file from your Mac, or **Edit this picture** on a gallery picture, describe the change, and press **Apply the edit**. The original is kept.
+
+**Image settings.** Each image model keeps its own values, saved as you change them.
+
+| Setting | What it changes |
+|---|---|
+| Shape | The proportions and size of the picture. Larger takes longer. |
+| Seed | The random starting point. The same seed, description and settings give the same picture. |
+| Leave out | Things you do not want in the picture. Fast models ignore it. |
+| Steps | How many passes the model makes. More takes longer; fast models are built for a set low number. |
+| Guidance | How strictly the picture follows your words. |
+| Sampler and Scheduler | The method used at each step. Automatic suits the model. |
+| Low memory mode | Builds the picture in tiles. Slower, and helps when large pictures fail. |
+
+**Finding more image models.** Under **Find more image models** in the Models tab, search Hugging Face for image models only. The app lists the files it can run, the extra parts each needs, and whether it fits your Mac. Models without content filters are labelled "uncensored". You are responsible for what you create with them and for following each model's licence and the law where you live.
 
 ### Documents
 
@@ -141,7 +194,9 @@ The app creates a **C31.localai** folder in your home folder.
 
 | Folder | Contents |
 |---|---|
-| `~/C31.localai/models` | Your model files (.gguf). A file you put here appears in the Models tab. |
+| `~/C31.localai/models` | Your model files (.gguf). A file you put here appears in the Models tab. Image models are in `models/image`. |
+| `~/C31.localai/images` | The pictures you make, each with a small file recording its settings. |
+| `~/C31.localai/engine` | The image engine, if you installed it. |
 | `~/C31.localai/documents` | Your own files for "My documents". |
 | `~/C31.localai/data` | Settings, the document index, test results and logs. |
 | `~/C31.localai/searxng` | The web search engine, if you set it up. |
@@ -150,13 +205,13 @@ To keep this folder somewhere else, quit the app, move the folder, and write its
 
 ## Privacy
 
-Your chats, attached files, documents and settings stay on your Mac. The app has no account, no analytics and no telemetry. The model runs locally and the app's own server listens on your Mac only.
+Your chats, pictures, attached files, documents and settings stay on your Mac. The app has no account, no analytics and no telemetry. The model runs locally and the app's own server listens on your Mac only.
 
 The app contacts the internet only for these things, each started by you:
 
 - **Model search and downloads** go to Hugging Face.
 - **Web search**, when switched on, sends the search query (not your chat) from the SearXNG engine on your Mac to public search engines.
-- **Setup** downloads llama.cpp and Python through Homebrew, and SearXNG from GitHub.
+- **Setup** downloads llama.cpp and Python through Homebrew, and SearXNG and the image engine from GitHub.
 
 ## Troubleshooting
 
@@ -166,6 +221,9 @@ The app contacts the internet only for these things, each started by you:
 | The app asks for Apple's developer tools | Press Install, finish Apple's prompt, then open the app again. |
 | "Homebrew is needed first" | Install Homebrew from brew.sh, then press Check again in the Setup tab. |
 | The model is slow or the Mac stutters | The model is too large for your memory. Close other apps, lower the context size in Settings, or choose a smaller file. |
+| Generate says the image engine is missing | Install it in the Setup tab, then install an image model in the Models tab. |
+| A picture fails or the Mac slows badly while drawing | Choose the Small shape, switch on Low memory mode, or close other heavy apps. |
+| "Apply the edit" is greyed out | No installed model can edit. Install one marked "Edits pictures". |
 | A download stops | Start it again from the Models tab. It resumes where it stopped. |
 | "My documents" finds nothing | Press Index documents now after adding files, and check the document search model is installed in Setup. |
 | Web search returns nothing | Open the Documents tab and check the Web search panel. Public search engines sometimes limit requests; try again later. |
@@ -186,8 +244,9 @@ C31.localai does not include the following. It installs or downloads them at you
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Running the models | MIT |
 | [SearXNG](https://github.com/searxng/searxng) | Web search | AGPL-3.0 |
 | [Homebrew](https://brew.sh) | Installing the above | BSD 2-Clause |
+| [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | Drawing and editing pictures | MIT |
 | nomic-embed-text v1.5 | Document search | Apache-2.0 |
-| AI models from Hugging Face | Chat | Each model's own licence. Read it on the model's page. |
+| AI models from Hugging Face | Chat and images | Each model's own licence. Read it on the model's page. |
 
 ## Licence
 
