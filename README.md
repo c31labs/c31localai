@@ -8,6 +8,7 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 
 ## Contents
 
+- [What is new in 1.3.1](#what-is-new-in-131)
 - [What is new in 1.3.0](#what-is-new-in-130)
 - [What it does](#what-it-does)
 - [What you need](#what-you-need)
@@ -20,6 +21,10 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 - [Update and uninstall](#update-and-uninstall)
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
+
+## What is new in 1.3.1
+
+Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it installs without a security warning. The app is otherwise the same as 1.3.0.
 
 ## What is new in 1.3.0
 
@@ -60,18 +65,18 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 
 ## Install
 
-1. Download **[C31.localai-1.3.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.3.0/C31.localai-1.3.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
-2. In Finder, **right-click** the file and choose **Open**. This version is not yet signed with an Apple Developer ID, so double-clicking shows a warning instead. If macOS still refuses, open System Settings, go to Privacy & Security, and press **Open Anyway**.
+1. Download **[C31.localai-1.3.1.pkg](https://github.com/c31labs/c31localai/releases/download/v1.3.1/C31.localai-1.3.1.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.3.0.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.3.1.pkg
 ```
 
 ```
-3ae1f9f266f8a3a1e2b551ed066b5c9df3b3cceccdd9c08e92d31f2a9aaa24e7
+be93515a49ca733aee8331dfc7a1dd32fb294e976f5e351dfa4986c733e9ecb1
 ```
 
 ## First launch and setup
@@ -217,7 +222,7 @@ The app contacts the internet only for these things, each started by you:
 
 | Problem | What to do |
 |---|---|
-| macOS says the package cannot be opened | Right-click the file and choose Open, or use Open Anyway in System Settings, Privacy & Security. |
+| macOS says the package cannot be opened | Download it again from the release page; version 1.3.1 and later are notarised by Apple. For older versions, right-click the file and choose Open. |
 | The app asks for Apple's developer tools | Press Install, finish Apple's prompt, then open the app again. |
 | "Homebrew is needed first" | Install Homebrew from brew.sh, then press Check again in the Setup tab. |
 | The model is slow or the Mac stutters | The model is too large for your memory. Close other apps, lower the context size in Settings, or choose a smaller file. |
