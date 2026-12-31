@@ -45,7 +45,7 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 
 ## Install
 
-1. Download **[C31.localai-1.0.0.pkg](https://github.com/c31labs/c31localai/raw/main/C31.localai-1.0.0.pkg)**.
+1. Download **[C31.localai-1.0.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.0.0/C31.localai-1.0.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. In Finder, **right-click** the file and choose **Open**. This first version is not yet signed with an Apple Developer ID, so double-clicking shows a warning instead. If macOS still refuses, open System Settings, go to Privacy & Security, and press **Open Anyway**.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
