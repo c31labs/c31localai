@@ -8,6 +8,7 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 
 ## Contents
 
+- [What is new in 1.4.0](#what-is-new-in-140)
 - [What is new in 1.3.2](#what-is-new-in-132)
 - [What is new in 1.3.1](#what-is-new-in-131)
 - [What is new in 1.3.0](#what-is-new-in-130)
@@ -22,6 +23,14 @@ Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31]
 - [Update and uninstall](#update-and-uninstall)
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
+
+## What is new in 1.4.0
+
+- **Agents.** A new Agents tab lets you create helpers with their own instructions and tools. An agent works on a task in steps: it can search the web, read web pages, search your documents, do exact sums, read and write files in a work folder, and draw pictures. Four ready-made agents are included: Researcher, Document analyst, Writer and Illustrator.
+- **History.** Every chat is saved on your Mac as you go. Press **History** in Chat to reopen or delete an earlier one.
+- **Saved prompts.** Press **Prompts** in Chat to save a prompt you use often and put it back in the message box with one click.
+- **New version notice.** The app checks GitHub for a newer version when it opens and shows a note in the sidebar. It never installs anything by itself, and you can switch the check off in Setup.
+- **Agent tests.** A fourth test suite checks that a model uses tools properly.
 
 ## What is new in 1.3.2
 
@@ -48,6 +57,8 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 | Feature | What you get |
 |---|---|
 | Chat | A conversation with a model running on your Mac, with an optional "thinking" mode for harder questions. |
+| Agents | Saved helpers that work on a task in steps, using web search, your documents, a calculator, files in a work folder and the image model. |
+| History and prompts | Chats are saved on your Mac and can be reopened. Prompts you use often can be saved and reused. |
 | Images | Draw pictures from a description and edit existing ones, with image models running on your Mac. |
 | Context meter | See how full the model's window is, with automatic summaries of long chats and trimming of large files. |
 | File uploads | Attach, drag or paste text, PDF, Word and Excel files, and images if the model can read them. |
@@ -57,7 +68,7 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 | Can it run? | Every model shows a rating for your Mac: runs well, memory tight, runs slowly, or will not run. |
 | Model downloads | Search Hugging Face from inside the app, with separate searches for chat models and image models, and download with a progress bar. |
 | Tuning | Context size, temperature, top P, top K, repeat penalty, answer length, system prompt and memory settings, with plain explanations. |
-| Tests | Three built-in test suites to check a model still behaves after you change it. |
+| Tests | Four built-in test suites to check a model still behaves after you change it. |
 
 ## What you need
 
@@ -70,18 +81,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.3.2.pkg](https://github.com/c31labs/c31localai/releases/download/v1.3.2/C31.localai-1.3.2.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.4.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.4.0/C31.localai-1.4.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.3.2.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.4.0.pkg
 ```
 
 ```
-765f78df7dbf96c300467e1be223fec457ed40fa20d29d0ecfbd04ea609563e4
+85847ebaee7d4c2a34ee222a1d2d2d9fb0843959b424d78d8e040203f4f661a3
 ```
 
 ## First launch and setup
@@ -126,7 +137,10 @@ Some models on Hugging Face ask you to accept their terms on the model's page be
 - **Web search** lets the model look things up. Writing "search the web for..." switches it on by itself.
 - **My documents** makes the model answer from your indexed files.
 - The paperclip attaches files. You can also drag files onto the window or paste them.
-- **New chat** clears the conversation. The model remembers nothing between chats.
+- **New chat** starts a fresh conversation. The model remembers nothing between chats, but the chats themselves are saved.
+- **History** lists your earlier chats. Click one to reopen it, or delete it there.
+- **Prompts** holds prompts you have saved. Click one to put it in the message box.
+- The **agent menu** hands your message to an agent instead of the plain model. See Agents below.
 - **Length** sets how long answers are: short, medium or long. If an answer is cut off at the limit, press **Continue**.
 - **Copy** buttons sit on every code block and under every answer.
 
@@ -164,6 +178,21 @@ The chat model is unloaded while a picture is drawn and reloads with your next c
 
 **Finding more image models.** Under **Find more image models** in the Models tab, search Hugging Face for image models only. The app lists the files it can run, the extra parts each needs, and whether it fits your Mac. Models without content filters are labelled "uncensored". You are responsible for what you create with them and for following each model's licence and the law where you live.
 
+### Agents
+
+<p align="center"><img src="docs/agents.jpg" alt="The Agents tab, with the four ready-made agents" width="820"></p>
+
+An agent is a saved helper with its own instructions and a set of tools. Pick one from the agent menu in Chat, give it a task, and it works in steps until the task is done. Each step is listed above the answer, so you can see what it searched, read or wrote.
+
+- **Ready-made agents.** Researcher looks a topic up on the web and reports with sources. Document analyst answers from your indexed documents and the files in the work folder. Writer drafts documents and saves them. Illustrator turns a rough idea into a detailed description and draws it.
+- **Your own agents.** In the **Agents** tab, press **New agent**, give it a name, write its instructions in plain sentences, and tick the tools it may use. Give an agent only the tools its job needs: a model chooses better with fewer.
+- **Tools.** Search the web, read a web page, search my documents, calculate, list files, read a file, write a file, and draw a picture. Web search, documents and pictures need the matching part of Setup to be done first.
+- **The work folder.** Agents read and write files only in `~/C31.localai/workspace`. Put files there for an agent to use. An agent cannot reach any other folder on your Mac.
+- **Ask before writing files.** With this on, the agent shows you each file and waits for your yes before saving it. It is on by default.
+- **Most steps.** The limit on how many tool uses an agent may make before it must answer, from 1 to 20.
+
+Agents run on the active chat model, and how well they work depends on it. Larger models handle long tasks better. Small models can lose track after a few steps. The **Agents** test suite shows how a model copes. A web page an agent reads is treated as information only, but a model can still be misled by what it reads, so check an agent's work before relying on it.
+
 ### Documents
 
 1. Open the **Documents** tab and press **Open the documents folder**.
@@ -192,7 +221,7 @@ Press **Save and reload model** to apply. Reloading takes up to a minute.
 
 ### Tests
 
-The **Tests** tab runs three suites against the active model: 12 basic tasks, 15 hard tasks, and 8 document search questions on built-in sample files. Run them after changing settings or switching model. Answers that a rule cannot judge are marked **Read** for you to check yourself.
+The **Tests** tab runs four suites against the active model: 12 basic tasks, 15 hard tasks, 8 document search questions on built-in sample files, and 8 agent tasks that check tool use. Run them after changing settings or switching model. Answers that a rule cannot judge are marked **Read** for you to check yourself.
 
 ### Marking a model as abliterated
 
@@ -208,7 +237,8 @@ The app creates a **C31.localai** folder in your home folder.
 | `~/C31.localai/images` | The pictures you make, each with a small file recording its settings. |
 | `~/C31.localai/engine` | The image engine, if you installed it. |
 | `~/C31.localai/documents` | Your own files for "My documents". |
-| `~/C31.localai/data` | Settings, the document index, test results and logs. |
+| `~/C31.localai/workspace` | The work folder agents read from and write to. |
+| `~/C31.localai/data` | Settings, saved chats, saved prompts, agents, the document index, test results and logs. |
 | `~/C31.localai/searxng` | The web search engine, if you set it up. |
 
 To keep this folder somewhere else, quit the app, move the folder, and write its new full path into a plain text file at `~/Library/Application Support/C31.localai/home`.
@@ -217,10 +247,12 @@ To keep this folder somewhere else, quit the app, move the folder, and write its
 
 Your chats, pictures, attached files, documents and settings stay on your Mac. The app has no account, no analytics and no telemetry. The model runs locally and the app's own server listens on your Mac only.
 
-The app contacts the internet only for these things, each started by you:
+The app contacts the internet only for these things:
 
 - **Model search and downloads** go to Hugging Face.
 - **Web search**, when switched on, sends the search query (not your chat) from the SearXNG engine on your Mac to public search engines.
+- **Agents** with the web tools send search queries the same way, and fetch the web pages they choose to read.
+- **The new version check** asks GitHub for the latest version number when the app opens. It sends nothing about you or your Mac, and can be switched off in Setup.
 - **Setup** downloads llama.cpp and Python through Homebrew, and SearXNG and the image engine from GitHub.
 
 ## Troubleshooting
