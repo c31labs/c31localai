@@ -12,6 +12,7 @@ https://github.com/user-attachments/assets/e66e824b-5a60-415f-b9ac-34672d2bb6a3
 
 ## Contents
 
+- [What is new in 1.5.4](#what-is-new-in-154)
 - [What is new in 1.5.2](#what-is-new-in-152)
 - [What is new in 1.5.1](#what-is-new-in-151)
 - [What is new in 1.3.2](#what-is-new-in-132)
@@ -28,6 +29,11 @@ https://github.com/user-attachments/assets/e66e824b-5a60-415f-b9ac-34672d2bb6a3
 - [Update and uninstall](#update-and-uninstall)
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
+
+## What is new in 1.5.4
+
+- **Model file names explained.** Every model file now carries a one line summary and a "What the labels mean" list in plain words: what 27B, Q4_K_M, IQ3_S, UD, BF16, mmproj, abliterated and the rest mean, and what each trades off.
+- **Shown where you choose.** The explanation appears in the Hugging Face file list before you download, on each installed model, and in the image model file list.
 
 ## What is new in 1.5.2
 
@@ -113,18 +119,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.5.3.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.3/C31.localai-1.5.3.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.5.4.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.4/C31.localai-1.5.4.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.5.3.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.5.4.pkg
 ```
 
 ```
-7dcc73b088bde7cbda16b2bade660cfa2429799dc719aa28129c00c4abc39089
+4e59e09eb49954f32d9cc6f94a85c7b284ff1361638ecdc6811241a3a2f6d34f
 ```
 
 ## First launch and setup
