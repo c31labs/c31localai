@@ -36,6 +36,7 @@ https://github.com/user-attachments/assets/b5a6d067-0be5-470e-bf7e-c0c3d7785f18
 - **Prompts by the message box.** Saved prompts moved next to the paperclip, where they are used.
 - **Faster work in other apps.** Text is typed many times faster, and a long text no longer has to be written twice.
 - **You can see it working.** While the model writes a long text, the status line shows how many words it has so far.
+- **1.5.3 fix.** On a short window the search box was squashed and the recent chats disappeared. The sidebar now keeps its shape and scrolls.
 - **Saving works in Word.** A document written in Word was saved to the Desktop by name in our runs. Other apps may still stop at their save dialog.
 
 ## What is new in 1.5.1
@@ -112,18 +113,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.5.2.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.2/C31.localai-1.5.2.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.5.3.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.3/C31.localai-1.5.3.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.5.2.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.5.3.pkg
 ```
 
 ```
-4c83ed02d2ccb8c8a412b21fb6fc556a29015d4ff63dfd1f79c42974b6125590
+7dcc73b088bde7cbda16b2bade660cfa2429799dc719aa28129c00c4abc39089
 ```
 
 ## First launch and setup
