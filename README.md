@@ -4,9 +4,9 @@
 
 Run AI models privately on your own Mac. C31.localai is a Mac app by [Company31](https://c31.ai) that gives you a chat window, agents that work in steps, image generation and editing, file uploads, answers from your own documents, web search, and the tools to tune and test each model. Your chats, pictures and files stay on your Mac.
 
-**Watch the 100 second tour:** picking a model, chatting, building an agent, drawing a picture, and letting the model use your Mac apps.
+**Watch the 75 second tour:** picking a model, chatting and searching your chats, agents, pictures, and letting the model use your Mac apps.
 
-https://github.com/user-attachments/assets/b5a6d067-0be5-470e-bf7e-c0c3d7785f18
+https://github.com/user-attachments/assets/e66e824b-5a60-415f-b9ac-34672d2bb6a3
 
 ![The chat screen](docs/chat.jpg)
 
