@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/34b21592-dbf3-4c5a-b4be-0665ce84820d
 
 ## Contents
 
-- [What is new in 1.5.0](#what-is-new-in-150)
+- [What is new in 1.5.1](#what-is-new-in-151)
 - [What is new in 1.3.2](#what-is-new-in-132)
 - [What is new in 1.3.1](#what-is-new-in-131)
 - [What is new in 1.3.0](#what-is-new-in-130)
@@ -27,6 +27,16 @@ https://github.com/user-attachments/assets/34b21592-dbf3-4c5a-b4be-0665ce84820d
 - [Update and uninstall](#update-and-uninstall)
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
+
+## What is new in 1.5.1
+
+- **Use my Mac, straight from Chat.** Type what you want done, for example "open Word and write a two verse poem", and the model opens the app and works in it. There is no agent to set up. A **Use my Mac** switch sits under the message box and switches itself on when your message asks for an app.
+- **Any app you allow.** The model asks once before it uses each app, then before each action. **Allow all for this task** stops the questions until the task ends. Terminal, System Settings, password managers and code editors stay off limits.
+- **Types into documents.** The model can type where the cursor is, which apps such as Word and Pages need.
+- **A work folder you choose.** Pick the folder agents read and write in, for example a project folder, from the Agents tab or under the message box.
+- **Builder.** A new ready-made agent writes a small website, script or app as files in the work folder. Asking for one in Chat goes to it by itself.
+- **Fewer steps.** After each action the model is shown the window again, so tasks take about half the steps.
+- **Known limit.** Saving a document through an app's own save dialog has not been proven on every app. If the model stops at the dialog, finish the save yourself.
 
 ## What is new in 1.5.0
 
@@ -92,18 +102,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.5.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.0/C31.localai-1.5.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.5.1.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.1/C31.localai-1.5.1.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.5.0.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.5.1.pkg
 ```
 
 ```
-6645dcbae60681f18924810aefaee4d41e525688a33173a8c244171261b95f07
+09db401e313ee01e6facc453baf4228ed103bff880b3310ae3c5c622fcc280b9
 ```
 
 ## First launch and setup
@@ -195,10 +205,10 @@ The chat model is unloaded while a picture is drawn and reloads with your next c
 
 An agent is a saved helper with its own instructions and a set of tools. Pick one from the agent menu in Chat, give it a task, and it works in steps until the task is done. Each step is listed above the answer, so you can see what it searched, read or wrote.
 
-- **Ready-made agents.** Researcher looks a topic up on the web and reports with sources. Document analyst answers from your indexed documents and the files in the work folder. Writer drafts documents and saves them. Illustrator turns a rough idea into a detailed description and draws it.
+- **Ready-made agents.** Builder writes a small website, script or app as files in the work folder. Researcher looks a topic up on the web and reports with sources. Document analyst answers from your indexed documents and the files in the work folder. Writer drafts documents and saves them. Illustrator turns a rough idea into a detailed description and draws it.
 - **Your own agents.** In the **Agents** tab, press **New agent**, give it a name, write its instructions in plain sentences, and tick the tools it may use. Give an agent only the tools its job needs: a model chooses better with fewer.
 - **Tools.** Search the web, read a web page, search my documents, calculate, list files, read a file, write a file, and draw a picture. Web search, documents and pictures need the matching part of Setup to be done first.
-- **The work folder.** Agents read and write files only in `~/C31.localai/workspace`. Put files there for an agent to use. An agent cannot reach any other folder on your Mac.
+- **The work folder.** Agents read and write files only in one folder, `~/C31.localai/workspace` unless you choose another with **Choose the work folder**. Point it at a project folder when you want a website or an app built there. An agent cannot reach any other folder on your Mac, and the home folder itself and settings folders cannot be chosen.
 - **Ask before writing files.** With this on, the agent shows you each file and waits for your yes before saving it. It is on by default.
 - **Most steps.** The limit on how many tool uses an agent may make before it must answer, from 1 to 20.
 
@@ -206,7 +216,11 @@ Agents run on the active chat model, and how well they work depends on it. Large
 
 ### Letting an agent use other apps
 
-An agent can work in another Mac app for you, for example to make a note, fill in a form or read a figure from a window.
+The model can work in another Mac app for you, for example to write a document, make a note, fill in a form or read a figure from a window.
+
+**The quick way: Use my Mac.** After step 1 below, go to Chat and type what you want done, such as "open TextEdit and write a shopping list". The **Use my Mac** switch under the message box turns on by itself when your message asks for an app, or you can switch it on. The model asks before it uses each app and before each action; **Allow all for this task** lets it carry on without asking until the task ends.
+
+**Your own agent.** To give an agent of your own the app tools and a fixed list of apps, follow all four steps.
 
 1. In **Setup**, under **Seeing and using other apps**, press **Ask macOS for the permission** and switch C31.localai on under Accessibility in System Settings. Only you can switch this on. Quit and reopen the app afterwards.
 2. Open the app you want the agent to use. In **Agents**, edit or create an agent and tick the app tools: **See an app's window**, **Press a button in an app**, **Type into an app** and **Send a key to an app**.
@@ -216,7 +230,7 @@ An agent can work in another Mac app for you, for example to make a note, fill i
 What to know:
 
 - The agent reads a window as text through the macOS Accessibility interface. It takes no screenshots, so it cannot see pictures, and apps that draw their own controls may show little.
-- It works in the front window of the ticked apps only. Terminal, System Settings, Keychain Access, password managers and C31.localai itself can never be ticked.
+- An agent of your own works in the front window of the ticked apps only. Use my Mac works in any app you allow when asked. Terminal, System Settings, Keychain Access, password managers, code editors and C31.localai itself can never be used.
 - It never types into a password field. Fill those in yourself.
 - Press **Control and Escape** at any time to stop it.
 - Leave **Ask before each action** on. A local model makes mistakes, and text inside a window could try to mislead it. Do not point an agent at an app where a wrong press would cost you something.
