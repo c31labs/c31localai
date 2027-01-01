@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/34b21592-dbf3-4c5a-b4be-0665ce84820d
 
 ## Contents
 
-- [What is new in 1.4.0](#what-is-new-in-140)
+- [What is new in 1.5.0](#what-is-new-in-150)
 - [What is new in 1.3.2](#what-is-new-in-132)
 - [What is new in 1.3.1](#what-is-new-in-131)
 - [What is new in 1.3.0](#what-is-new-in-130)
@@ -27,6 +27,13 @@ https://github.com/user-attachments/assets/34b21592-dbf3-4c5a-b4be-0665ce84820d
 - [Update and uninstall](#update-and-uninstall)
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
+
+## What is new in 1.5.0
+
+- **Agents can see and use other apps.** Four new agent tools read the front window of an app as a list of its buttons, fields and text, and can press a button, type into a field and send a key. See [Letting an agent use other apps](#letting-an-agent-use-other-apps).
+- **Limits built in.** An agent only touches the apps you tick for it, asks before every action unless you switch that off, never types into a password field, and stops at once when you press Control and Escape. Terminal, System Settings, password managers and C31.localai itself can never be chosen.
+- **"Will it run" labels in model search.** Each Hugging Face search result, for chat and image models, now shows whether it runs on your Mac before you open it.
+- **File lists open in place.** **Show files** now opens the file list directly under the repository you pressed, and it stays open.
 
 ## What is new in 1.4.0
 
@@ -85,18 +92,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.4.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.4.0/C31.localai-1.4.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.5.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.5.0/C31.localai-1.5.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.4.0.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.5.0.pkg
 ```
 
 ```
-85847ebaee7d4c2a34ee222a1d2d2d9fb0843959b424d78d8e040203f4f661a3
+6645dcbae60681f18924810aefaee4d41e525688a33173a8c244171261b95f07
 ```
 
 ## First launch and setup
@@ -197,6 +204,24 @@ An agent is a saved helper with its own instructions and a set of tools. Pick on
 
 Agents run on the active chat model, and how well they work depends on it. Larger models handle long tasks better. Small models can lose track after a few steps. The **Agents** test suite shows how a model copes. A web page an agent reads is treated as information only, but a model can still be misled by what it reads, so check an agent's work before relying on it.
 
+### Letting an agent use other apps
+
+An agent can work in another Mac app for you, for example to make a note, fill in a form or read a figure from a window.
+
+1. In **Setup**, under **Seeing and using other apps**, press **Ask macOS for the permission** and switch C31.localai on under Accessibility in System Settings. Only you can switch this on. Quit and reopen the app afterwards.
+2. Open the app you want the agent to use. In **Agents**, edit or create an agent and tick the app tools: **See an app's window**, **Press a button in an app**, **Type into an app** and **Send a key to an app**.
+3. Under **Apps this agent may use**, tick the apps it may touch. Tick as few as the job needs.
+4. Choose the agent in Chat and give it the task. It shows a card before each press, each text and each key, and waits for **Allow**.
+
+What to know:
+
+- The agent reads a window as text through the macOS Accessibility interface. It takes no screenshots, so it cannot see pictures, and apps that draw their own controls may show little.
+- It works in the front window of the ticked apps only. Terminal, System Settings, Keychain Access, password managers and C31.localai itself can never be ticked.
+- It never types into a password field. Fill those in yourself.
+- Press **Control and Escape** at any time to stop it.
+- Leave **Ask before each action** on. A local model makes mistakes, and text inside a window could try to mislead it. Do not point an agent at an app where a wrong press would cost you something.
+- Text the agent reads from a window goes to the model on your Mac. If the same agent also has the web tools, it could use what it read in a search, so give an agent the app tools or the web tools, not both, unless you need both.
+
 ### Documents
 
 1. Open the **Documents** tab and press **Open the documents folder**.
@@ -256,6 +281,7 @@ The app contacts the internet only for these things:
 - **Model search and downloads** go to Hugging Face.
 - **Web search**, when switched on, sends the search query (not your chat) from the SearXNG engine on your Mac to public search engines.
 - **Agents** with the web tools send search queries the same way, and fetch the web pages they choose to read.
+- **Agents with the app tools** read windows on your Mac only. Nothing they read leaves your Mac unless the same agent also has the web tools and uses what it read in a search or page request.
 - **The new version check** asks GitHub for the latest version number when the app opens. It sends nothing about you or your Mac, and can be switched off in Setup.
 - **Setup** downloads llama.cpp and Python through Homebrew, and SearXNG and the image engine from GitHub.
 
