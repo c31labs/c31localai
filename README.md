@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/e66e824b-5a60-415f-b9ac-34672d2bb6a3
 
 ## Contents
 
-- [What is new in 1.6.0](#what-is-new-in-160)
+- [What is new in 1.6.1](#what-is-new-in-161)
 - [What is new in 1.5.4](#what-is-new-in-154)
 - [What is new in 1.5.2](#what-is-new-in-152)
 - [What is new in 1.5.1](#what-is-new-in-151)
@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/e66e824b-5a60-415f-b9ac-34672d2bb6a3
 - [Third-party software](#third-party-software)
 - [Licence](#licence)
 
-## What is new in 1.6.0
+## What is new in 1.6.1
 
 - **Preview panel.** Ask for a web page and it is written in the chat and shown working beside it. The panel opens by itself, shows the code while the model writes, then switches to the result.
 - **More than pages.** Pictures (SVG), documents (Markdown) and tables (CSV) in an answer get a Preview button next to Copy.
@@ -41,6 +41,11 @@ https://github.com/user-attachments/assets/e66e824b-5a60-415f-b9ac-34672d2bb6a3
 - **Private by default.** A previewed page runs apart from the app and cannot load anything from the internet until you tick Allow internet.
 - **Better looking pages.** Page requests carry a short design brief, so the result is laid out and styled, not the bare browser look.
 - **Hide and show.** A button hides the sidebar, and the Preview button hides the panel, so you can give the chat or the page the whole window.
+- **Coloured code.** Code in the chat and in the panel's Code view is coloured for its language, with line numbers in the panel and a Wrap lines switch that fits long lines to the window.
+- **Every file of a site.** For a site in the work folder, the panel lists its style and script files beside its pages, so you can read all of the code.
+- **Planning is visible.** A page request opens the panel straight away and says the model is planning, which matters when Thinking is on.
+- **Continue a cut off page.** If a page reaches its length limit, Continue writing adds the rest to the same page.
+- **Move the window.** The window can be dragged by its top edge, and a double click there zooms it.
 
 ## What is new in 1.5.4
 
@@ -131,18 +136,18 @@ Version 1.3.1 is signed with a Developer ID and notarised by Apple, so it instal
 
 ## Install
 
-1. Download **[C31.localai-1.6.0.pkg](https://github.com/c31labs/c31localai/releases/download/v1.6.0/C31.localai-1.6.0.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
+1. Download **[C31.localai-1.6.1.pkg](https://github.com/c31labs/c31localai/releases/download/v1.6.1/C31.localai-1.6.1.pkg)** from the [latest release](https://github.com/c31labs/c31localai/releases/latest).
 2. Double-click the file. The package is signed with a Developer ID and notarised by Apple, so macOS opens it without a warning.
 3. Follow the installer. It shows the licence, asks for your Mac password, and puts C31.localai in your Applications folder. It installs nothing else.
 
 To check your download is intact, run this in Terminal and compare the result:
 
 ```bash
-shasum -a 256 ~/Downloads/C31.localai-1.6.0.pkg
+shasum -a 256 ~/Downloads/C31.localai-1.6.1.pkg
 ```
 
 ```
-629f8701fd3ae502ecec37d43eeff72135d1102df9086292249225b56f0cc069
+ec8f138a859ad8af548d554f7c0ac1fbb3ce3307f930f15c314594b503898619
 ```
 
 ## First launch and setup
